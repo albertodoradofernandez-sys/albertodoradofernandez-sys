@@ -153,9 +153,39 @@ def frontier(px):
          dots + curve(line(X(front[:, 0]), Y(front[:, 1])), WHITE, 3, .85, 0, 5) + mark(best, RED) + mark(eq, WHITE))
 
 
-def momentum(px):
+def rotation_project():
     spec = importlib.util.spec_from_file_location('mom', QP / '01-momentum-rotation' / 'run.py')
     mom = importlib.util.module_from_spec(spec); spec.loader.exec_module(mom)
+    return mom
+
+
+def autopilot(px):
+    """The rotation strategy that Autopilot tests, with the settings that were best up to 2023."""
+    mom = rotation_project()
+    train = mom.grid(px, mom.TRAIN_START, mom.TRAIN_END)
+    best, every = train.loc[train.sharpe.idxmax()], mom.UNIVERSES['equities + crypto']
+    runs = {'rotation': lambda a: mom.run(px, best, a).equity,
+            'hold all': lambda a: mom.simulate(px, every, 0, 0, False, a).equity,
+            'S&P 500': lambda a: mom.simulate(px, ['SPY'], 0, 0, False, a).equity}
+    w, h, start, split = 1200, 400, pd.Timestamp('2021-01-01'), pd.Timestamp(mom.TEST_START)
+    eq = pd.DataFrame({k: f('2021-01-01') for k, f in runs.items()}).dropna()
+    for k, f in runs.items():
+        print(f'  {k} since 2024: {f(mom.TEST_START).iloc[-1] - 1:+.0%}')
+    logs = np.log(eq / eq.iloc[0]).iloc[::5]
+    lo, hi = logs.min().min(), logs.max().max()
+    X = lambda d: (d - start) / (eq.index[-1] - start) * w
+    Y = lambda v: h - 35 - (v - lo) / (hi - lo) * (h - 75)
+    cut = X(split)
+    body = (f'<rect x="{cut:.0f}" width="{w - cut:.0f}" height="{h}" fill="{BLUE}" fill-opacity=".14"/>'
+            f'<path d="M{cut:.0f} 0V{h}" stroke="{WHITE}" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="9 8"/>')
+    for i, (k, c) in enumerate([('S&P 500', BLUE), ('hold all', VIOLET), ('rotation', MINT)]):
+        body += curve(line(X(logs.index), Y(logs[k])), c, 3.6, 1, i * .33, 9)
+    save('autopilot', w, h, 'A strategy against buying and holding, before and after 2024',
+         body + text('Autopilot', 58, 42, 80, WHITE, 600))
+
+
+def momentum(px):
+    mom = rotation_project()
     a = mom.grid(px, mom.TRAIN_START, mom.TRAIN_END).sharpe.rank()
     b = mom.grid(px, mom.TEST_START).sharpe.rank()
     print(f'  momentum rank correlation {a.corr(b):.2f}')
@@ -195,7 +225,7 @@ def main():
     px = load_prices()
     w = pd.Series({'SPY': .5, 'QQQ': .3, 'SMH': .2})
     port = px[w.index].pct_change().dropna() @ w
-    hero(port); var_2020(port); frontier(px); momentum(px); betas(px); options()
+    hero(port); var_2020(port); frontier(px); momentum(px); betas(px); options(); autopilot(px)
 
 
 if __name__ == '__main__':

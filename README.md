@@ -40,6 +40,14 @@ Every chart here comes from [quant-portfolio](https://github.com/albertodoradofe
   </tr>
 </table>
 
+## Autopilot
+
+<a href="https://github.com/albertodoradofernandez-sys/autopilot-updates/releases/latest"><img src="img/autopilot.svg" width="100%" alt="Autopilot. A rotation strategy against buying and holding, before and after 2024." /></a>
+
+A Windows app to follow your own money and test investing rules on past prices, always with simulated money. The backtest engine is written in Rust. [Download it](https://github.com/albertodoradofernandez-sys/autopilot-updates/releases/latest).
+
+The chart shows one of those tests since 2021. The strategy (green) was tuned with data up to 2023, and the shaded part is what came after. It beat the S&P 500 (blue), but since 2024 it made less than simply holding all the assets (purple).
+
 ## Master's thesis
 
 A Streamlit app that scores how optimistic the chairman's letters of IBEX 35 companies are and compares that with their results. I'll publish the code after the defense, in July 2027.
@@ -59,6 +67,6 @@ A free Windows app for AION 2 players. It compares your character with the top o
 
 Estudio el Máster en Financial Analytics e IA aplicada a las finanzas en la UCJC, en Madrid. Trabajo sobre todo con Python, en riesgo de mercado y carteras.
 
-Los gráficos salen de [quant-portfolio](https://github.com/albertodoradofernandez-sys/quant-portfolio), cinco proyectos de VaR, optimización de carteras, momentum, modelos de factores y valoración de opciones. Mi TFM mide el optimismo de las cartas del presidente de las empresas del IBEX 35 y lo compara con sus resultados. También he hecho [Ascend](https://github.com/albertodoradofernandez-sys/ascend-datos), una app gratuita para jugadores de AION 2.
+Los gráficos salen de [quant-portfolio](https://github.com/albertodoradofernandez-sys/quant-portfolio), cinco proyectos de VaR, optimización de carteras, momentum, modelos de factores y valoración de opciones. Mi TFM mide el optimismo de las cartas del presidente de las empresas del IBEX 35 y lo compara con sus resultados. También he hecho [Autopilot](https://github.com/albertodoradofernandez-sys/autopilot-updates), una app para seguir tu dinero y probar reglas de inversión con dinero simulado, y [Ascend](https://github.com/albertodoradofernandez-sys/ascend-datos), una app gratuita para jugadores de AION 2.
 
 </details>
