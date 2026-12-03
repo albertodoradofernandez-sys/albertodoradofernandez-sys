@@ -44,7 +44,13 @@ Every chart here comes from [quant-portfolio](https://github.com/albertodoradofe
 
 <a href="https://github.com/albertodoradofernandez-sys/autopilot-updates/releases/latest"><img src="img/autopilot.svg" width="100%" alt="Autopilot. A rotation strategy against buying and holding, before and after 2024." /></a>
 
-A Windows app to follow your own money and test investing rules on past prices, always with simulated money. The backtest engine is written in Rust. [Download it](https://github.com/albertodoradofernandez-sys/autopilot-updates/releases/latest).
+A Windows app to manage your own money and test investing ideas before using them. Built with Rust and Tauri. [Download it](https://github.com/albertodoradofernandez-sys/autopilot-updates/releases/latest).
+
+- **Your money:** accounts, debts and investments in one place, with your net worth at current prices.
+- **Your plan:** how much to keep as a cushion, how much to invest each month, your goals, and a simulator for "what if" questions.
+- **Markets:** charts for stocks, funds, indexes and crypto, and news about what you own.
+- **Strategy tests:** monthly rotation, trend rules and a trading bot, always with simulated money and compared with buying and holding.
+- **Assistant:** ask about your money by voice or text, or tell it what has changed and it updates the app.
 
 The chart shows one of those tests since 2021. The strategy (green) was tuned with data up to 2023, and the shaded part is what came after. It beat the S&P 500 (blue), but since 2024 it made less than simply holding all the assets (purple).
 
@@ -67,6 +73,6 @@ A free Windows app for AION 2 players. It compares your character with the top o
 
 Estudio el Máster en Financial Analytics e IA aplicada a las finanzas en la UCJC, en Madrid. Trabajo sobre todo con Python, en riesgo de mercado y carteras.
 
-Los gráficos salen de [quant-portfolio](https://github.com/albertodoradofernandez-sys/quant-portfolio), cinco proyectos de VaR, optimización de carteras, momentum, modelos de factores y valoración de opciones. Mi TFM mide el optimismo de las cartas del presidente de las empresas del IBEX 35 y lo compara con sus resultados. También he hecho [Autopilot](https://github.com/albertodoradofernandez-sys/autopilot-updates), una app para seguir tu dinero y probar reglas de inversión con dinero simulado, y [Ascend](https://github.com/albertodoradofernandez-sys/ascend-datos), una app gratuita para jugadores de AION 2.
+Los gráficos salen de [quant-portfolio](https://github.com/albertodoradofernandez-sys/quant-portfolio), cinco proyectos de VaR, optimización de carteras, momentum, modelos de factores y valoración de opciones. Mi TFM mide el optimismo de las cartas del presidente de las empresas del IBEX 35 y lo compara con sus resultados. También he hecho [Autopilot](https://github.com/albertodoradofernandez-sys/autopilot-updates), una app para llevar tus cuentas e inversiones, planificar el ahorro, seguir los mercados y probar estrategias con dinero simulado, con un asistente por voz, y [Ascend](https://github.com/albertodoradofernandez-sys/ascend-datos), una app gratuita para jugadores de AION 2.
 
 </details>
